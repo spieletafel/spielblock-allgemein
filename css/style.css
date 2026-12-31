@@ -185,7 +185,36 @@ h1:focus {
 }
 
 .steps {
+  margin-top: 16px;
+}
+
+/* Einklappbarer Bereich: die Überschrift ist die Schaltfläche */
+.steps summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+}
+
+.steps summary::-webkit-details-marker {
   display: none;
+}
+
+.steps summary::after {
+  content: "▾";
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.steps details:not([open]) summary::after {
+  content: "▸";
+}
+
+.steps summary h2 {
+  margin: 0;
 }
 
 /* ───────────── Einstellungen ───────────── */
@@ -799,12 +828,20 @@ tfoot td {
   }
 
   .steps {
-    display: block;
+    margin-top: 0;
     position: sticky;
     top: 20px;
-    max-height: calc(100dvh - 40px);
+  }
+
+  .steps ol {
+    max-height: calc(100dvh - 160px);
     overflow-y: auto;
-    padding-top: 6px;
+    padding-right: 4px;
+  }
+
+  /* Eingeklappt schrumpft die Seitenspalte auf die Überschrift */
+  #screen-game:has(#steps-details:not([open])) {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .scoreboard {

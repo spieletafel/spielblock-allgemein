@@ -20,6 +20,7 @@ import {
 
 const KEY_GAME = 'punkte-zaehler:v1';
 const KEY_SETUP = 'punkte-zaehler:setup:v1';
+const KEY_STEPS = 'punkte-zaehler:steps:v1';
 const HOLD_DELAY = 450;
 const HOLD_INTERVAL = 90;
 const TARGET_PRESETS = ['none', '100', '200', '500', 'custom'];
@@ -622,9 +623,21 @@ function bindEvents() {
   });
 }
 
+/**
+ * Rechenschritte ein- und ausklappen. Die letzte Wahl wird gemerkt.
+ * Ohne gespeicherte Wahl sind sie auf dem Desktop offen und auf dem Handy zu.
+ */
+function initSteps() {
+  const details = $('#steps-details');
+  const saved = readStore(KEY_STEPS);
+  details.open = saved === null ? window.matchMedia('(min-width: 960px)').matches : saved === 'open';
+  details.addEventListener('toggle', () => writeStore(KEY_STEPS, details.open ? 'open' : 'closed'));
+}
+
 function init() {
   buildCountOptions();
   loadSetup();
+  initSteps();
   app.game = loadGame();
   bindEvents();
   if (app.game) render();
