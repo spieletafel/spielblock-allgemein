@@ -1,12 +1,14 @@
 # Veröffentlichung als GitHub Pages
 
-Die App ist für das Repository `spieletafel/punkte` vorbereitet. Die Webseite ist unter GitHub Pages erreichbar, aus dem Branch `main`.
+Die App liegt im Repository `spieletafel/spielblock-allgemein`. Die Webseite ist unter GitHub Pages erreichbar, aus dem Branch `main`.
+
+Das lokale Repo hat dafür den Remote `github` (`git@github.com:spieletafel/spielblock-allgemein.git`). Der Remote `origin` zeigt auf den Gitserver im Heimnetz.
 
 ## Adresse
 
-<https://spieletafel.github.io/punkte/>
+<https://spieletafel.github.io/spielblock-allgemein/>
 
-Die Pfade in der App sind relativ. Deshalb funktioniert die App auch unter dem Unterpfad `/punkte/`, ohne Änderung an den Dateien.
+Die Pfade in der App sind relativ. Deshalb funktioniert die App auch unter dem Unterpfad `/spielblock-allgemein/`, ohne Änderung an den Dateien.
 
 ## Einrichtung (einmalig)
 
@@ -17,7 +19,7 @@ Die Pfade in der App sind relativ. Deshalb funktioniert die App auch unter dem U
 Mit der GitHub-CLI geht das auch:
 
 ```bash
-gh api -X POST repos/spieletafel/punkte/pages -f 'source[branch]=main' -f 'source[path]=/'
+gh api -X POST repos/spieletafel/spielblock-allgemein/pages -f 'source[branch]=main' -f 'source[path]=/'
 ```
 
 ## Aktualisieren
