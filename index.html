@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Punkte-Zähler</title>
+  <meta name="description" content="Punkte zählen für Kartenspiele mit Runden, zum Beispiel Skyjo oder Rommé. Für 2 bis 8 Spieler.">
+  <meta name="theme-color" content="#2f5fbf">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Punkte">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <main id="main">
+    <!-- ───────── Einstellungen ───────── -->
+    <section id="screen-setup" class="screen" aria-labelledby="setup-title" hidden>
+      <header class="intro">
+        <img src="icons/icon.svg" alt="" width="56" height="56">
+        <div>
+          <h1 id="setup-title" tabindex="-1">Punkte-Zähler</h1>
+          <p>Punkte je Runde zählen, für Kartenspiele wie Skyjo oder Rommé. 2 bis 8 Spieler.</p>
+        </div>
+      </header>
+
+      <form id="setup-form" class="card" novalidate>
+        <fieldset class="field">
+          <legend>Anzahl Spieler</legend>
+          <div class="segmented" id="count-options"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Namen <span class="muted">(optional, in Sitzreihenfolge)</span></legend>
+          <div id="name-fields" class="name-grid"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Gewinnt</legend>
+          <div class="choice-list">
+            <input type="radio" name="direction" id="dir-low" value="low">
+            <label for="dir-low"><strong>Niedrigste Punktzahl</strong><span>Zum Beispiel Skyjo oder Rommé</span></label>
+            <input type="radio" name="direction" id="dir-high" value="high">
+            <label for="dir-high"><strong>Höchste Punktzahl</strong><span>Zum Beispiel wenn Punkte gutgeschrieben werden</span></label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <label for="target-select" class="field-label">Spiel endet bei</label>
+          <select id="target-select">
+            <option value="none">Ohne Ziel</option>
+            <option value="100">100 Punkte</option>
+            <option value="200">200 Punkte</option>
+            <option value="500">500 Punkte</option>
+            <option value="custom">Eigenes Ziel</option>
+          </select>
+          <input id="custom-target" type="text" inputmode="numeric" autocomplete="off" placeholder="Ziel, z. B. 150" hidden>
+          <p class="rule-note">Erreicht ein Spieler das Ziel, endet das Spiel nicht sofort. Die Runde ist dann vollständig eingetragen, und du entscheidest, ob du beendest oder weiterspielst.</p>
+        </div>
+
+        <button type="submit" class="btn primary big block">Spiel starten</button>
+        <button type="button" id="back-to-game" class="btn ghost block" hidden>Zurück zum laufenden Spiel</button>
+      </form>
+    </section>
+
+    <!-- ───────── Spielstand ───────── -->
+    <section id="screen-game" class="screen" aria-labelledby="game-title" hidden>
+      <div class="game-main">
+        <header class="topbar">
+          <div>
+            <p id="game-meta" class="eyebrow"></p>
+            <h1 id="game-title" tabindex="-1">Punktestand</h1>
+          </div>
+          <div class="top-actions">
+            <button type="button" id="undo-btn" class="btn ghost small">Letzte Aktion ↶</button>
+            <button type="button" id="end-btn" class="btn ghost small">Spiel beenden</button>
+            <button type="button" id="new-btn" class="btn ghost small">Neues Spiel</button>
+          </div>
+        </header>
+
+        <section id="banner" class="banner" aria-live="polite" hidden>
+          <h2 id="banner-title"></h2>
+          <div class="actions">
+            <button type="button" id="banner-end" class="btn light">Spiel beenden</button>
+            <button type="button" id="banner-continue" class="btn ghost">Weiterspielen</button>
+          </div>
+        </section>
+
+        <div id="scoreboard" class="scoreboard"></div>
+
+        <section id="round-panel" class="round-panel" aria-labelledby="round-title"></section>
+
+        <details id="history" class="history">
+          <summary>Verlauf (<span id="round-count">0</span> <span id="round-word">Runden</span>)</summary>
+          <div id="history-table" class="table-wrap"></div>
+        </details>
+      </div>
+
+      <aside id="steps" class="steps" aria-labelledby="steps-title">
+        <h2 id="steps-title">Rechenschritte</h2>
+        <p class="hint">Neueste zuerst. Unter jedem Schritt steht der Stand.</p>
+        <ol id="steps-list"></ol>
+      </aside>
+    </section>
+
+    <!-- ───────── Endstand ───────── -->
+    <section id="screen-end" class="screen" aria-labelledby="end-title" hidden>
+      <header class="topbar">
+        <div>
+          <p id="end-meta" class="eyebrow"></p>
+          <h1 id="end-title" tabindex="-1">Endstand</h1>
+        </div>
+        <div class="top-actions">
+          <button type="button" id="end-undo" class="btn ghost small">Letzte Aktion ↶</button>
+          <button type="button" id="new-from-end" class="btn ghost small">Neues Spiel</button>
+        </div>
+      </header>
+
+      <section class="card end-card">
+        <p id="winner-text" class="winner"></p>
+        <ol id="standings" class="standings"></ol>
+        <div class="actions">
+          <button type="button" id="rematch-btn" class="btn primary">Rückspiel mit denselben Spielern</button>
+        </div>
+      </section>
+
+      <details class="history" open>
+        <summary>Verlauf</summary>
+        <div id="end-history" class="table-wrap"></div>
+      </details>
+    </section>
+  </main>
+
+  <!-- ───────── Bestätigung ───────── -->
+  <dialog id="confirm-dialog" class="sheet confirm" aria-labelledby="confirm-title">
+    <form method="dialog" class="confirm-form">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="sheet-foot">
+        <button value="cancel" class="btn ghost">Abbrechen</button>
+        <button value="ok" id="confirm-ok" class="btn primary">OK</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript>Bitte JavaScript aktivieren, damit der Zähler funktioniert.</noscript>
+</body>
+</html>
