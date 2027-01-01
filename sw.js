@@ -2,7 +2,7 @@
  * Strategie: Netz zuerst, Cache als Fallback. So sieht man nach einem Update sofort die neue Version.
  * Bei Änderungen an den App-Dateien den Cache-Namen erhöhen, damit alte Dateien aus dem Cache entfernt werden. */
 
-const CACHE = 'punkte-zaehler-v1';
+const CACHE = 'punkte-zaehler-v2';
 const APP_SHELL = [
   './',
   './index.html',
