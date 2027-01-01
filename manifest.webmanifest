@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Punkte-Zähler",
   "short_name": "Punkte",
-  "description": "Punkte je Runde zählen, für Kartenspiele wie Skyjo oder Rommé. Für 2 bis 8 Spieler, auch offline.",
+  "description": "Punkte je Runde zählen, für beliebige Spiele wie Skyjo oder Rommé. Für 2 bis 8 Spieler, auch offline.",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
