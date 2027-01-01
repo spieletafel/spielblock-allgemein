@@ -1,6 +1,6 @@
 # Punkte-Zähler
 
-Eine responsive Web-App (PWA) zum Zählen von Punkten je Runde, für Kartenspiele wie **Skyjo** oder **Rommé**. Für 2 bis 8 Spieler, auf Handy, Tablet und Desktop, hoch- und querformat. Nach dem ersten Laden funktioniert sie offline und lässt sich auf den Startbildschirm legen.
+Eine responsive Web-App (PWA) zum Zählen von Punkten je Runde, für beliebige Spiele wie **Skyjo** oder **Rommé**. Für 2 bis 8 Spieler, auf Handy, Tablet und Desktop, hoch- und querformat. Nach dem ersten Laden funktioniert sie offline und lässt sich auf den Startbildschirm legen.
 
 Die App kennt keine Regeln eines bestimmten Spiels. Sie zählt nur: Jede Runde trägt man für alle Spieler ein, die Summen werden gebildet, und am Ende gewinnt die niedrigste oder die höchste Punktzahl.
 
