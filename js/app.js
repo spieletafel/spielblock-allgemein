@@ -47,7 +47,8 @@ const signed = (n) => (n > 0 ? `+${n}` : fmt(n));
 const initial = (name) => esc(name.charAt(0).toUpperCase());
 const dirText = (d) => (d === 'low' ? 'niedrigste gewinnt' : 'höchste gewinnt');
 const targetText = (t) => (t === null ? 'Ohne Ziel' : `Ziel ${t}`);
-const blank = (n) => Array(n).fill('');
+/** Neue Runde: jeder Spieler startet mit 0, damit nur Abweichungen getippt werden müssen. */
+const zeros = (n) => Array(n).fill('0');
 const plural = (n, one, many) => (n === 1 ? one : many);
 const joinNames = (names) =>
   names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} und ${names[names.length - 1]}`;
@@ -239,7 +240,7 @@ function startNewGame(names, target, direction = app.setup.direction) {
     return;
   }
   app.game = game;
-  app.draft = blank(game.players.length);
+  app.draft = zeros(game.players.length);
   app.editDraft = [];
   app.editing = null;
   saveSetup();
@@ -320,10 +321,10 @@ function renderScoreboard(s) {
 function currentDraft() {
   const n = app.game.players.length;
   if (app.editing === null) {
-    if (app.draft.length !== n) app.draft = blank(n);
+    if (app.draft.length !== n) app.draft = zeros(n);
     return app.draft;
   }
-  if (app.editDraft.length !== n) app.editDraft = blank(n);
+  if (app.editDraft.length !== n) app.editDraft = zeros(n);
   return app.editDraft;
 }
 
@@ -445,7 +446,7 @@ function onRoundClick(e) {
     return render();
   }
   if (e.target.closest('#clear-draft')) {
-    app.draft = blank(app.game.players.length);
+    app.draft = zeros(app.game.players.length);
     return render();
   }
 }
@@ -482,7 +483,7 @@ function onSaveRound() {
   }
   app.game = next;
   if (app.editing === null) {
-    app.draft = blank(names.length);
+    app.draft = zeros(names.length);
   } else {
     app.editing = null;
     app.editDraft = [];
@@ -644,6 +645,10 @@ function bindEvents() {
     updateRoundStatus();
   });
   panel.addEventListener('keydown', onScoreKey);
+  // Die vorbelegte 0 wird beim Antippen markiert, damit sie überschrieben wird (z. B. -3 statt 0-3).
+  panel.addEventListener('focusin', (e) => {
+    if (e.target.matches('.score-input')) e.target.select();
+  });
   panel.addEventListener('pointerdown', onStepDown);
   panel.addEventListener('pointerleave', stopHold);
   window.addEventListener('pointerup', stopHold);
