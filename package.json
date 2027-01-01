@@ -2,7 +2,7 @@
   "name": "zaehler-punkte",
   "version": "1.0.0",
   "private": true,
-  "description": "Allgemeiner Punkte-Zähler (PWA) für Kartenspiele mit Runden, zum Beispiel Skyjo oder Rommé",
+  "description": "Allgemeiner Punkte-Zähler (PWA) für beliebige Spiele mit Runden, zum Beispiel Skyjo oder Rommé",
   "type": "module",
   "scripts": {
     "test": "node --test",
