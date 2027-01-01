@@ -267,6 +267,38 @@ function renderGame(s) {
   $('#steps-list').innerHTML = stepsList(s);
 }
 
+const SCORE_MIN_WIDTH = 150; // Mindestbreite einer Karte im Punktestand, in px
+const SCORE_GAP = 10; // Abstand zwischen den Karten, in px
+
+/**
+ * Spalten für n Karten, höchstens maxCols. Zuerst möglichst wenige Zeilen,
+ * dann möglichst wenige leere Plätze. Bei 8 Karten und höchstens 6 Spalten also 4 + 4.
+ */
+function balancedColumns(count, maxCols) {
+  let best = 1;
+  let bestRows = Infinity;
+  let bestGaps = Infinity;
+  for (let cols = 1; cols <= Math.min(maxCols, count); cols += 1) {
+    const rows = Math.ceil(count / cols);
+    const gaps = rows * cols - count;
+    if (rows < bestRows || (rows === bestRows && gaps < bestGaps) || (rows === bestRows && gaps === bestGaps && cols > best)) {
+      best = cols;
+      bestRows = rows;
+      bestGaps = gaps;
+    }
+  }
+  return best;
+}
+
+/** Passt die Spaltenzahl des Punktestands an die verfügbare Breite an. */
+function fitScoreboard() {
+  const board = $('#scoreboard');
+  const count = board.children.length;
+  if (count === 0) return;
+  const maxCols = Math.max(1, Math.floor((board.clientWidth + SCORE_GAP) / (SCORE_MIN_WIDTH + SCORE_GAP)));
+  board.style.setProperty('--cols', String(balancedColumns(count, maxCols)));
+}
+
 function renderScoreboard(s) {
   const rankOf = Object.fromEntries(s.standings.map((x) => [x.index, x.rank]));
   const hasLead = s.rounds.length > 0 && s.standings.filter((x) => x.rank === 1).length < s.players.length;
@@ -281,6 +313,7 @@ function renderScoreboard(s) {
         <p class="pmeta${leads ? ' lead' : ''}">${meta}</p>
       </article>`;
   }).join('');
+  fitScoreboard();
 }
 
 /** Entwürfe passen immer zur Spielerzahl. */
@@ -635,6 +668,7 @@ function initSteps() {
 }
 
 function init() {
+  new ResizeObserver(fitScoreboard).observe($('#scoreboard'));
   buildCountOptions();
   loadSetup();
   initSteps();
