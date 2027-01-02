@@ -47,7 +47,7 @@ Welcher Bildschirm gezeigt wird, entscheidet `render()` aus dem Zustand des Spie
 
 ## Service Worker
 
-`sw.js` liefert zuerst aus dem Netz und fällt auf den Cache zurück. Die Konstante `CACHE` bestimmt den Namen des Caches. Nach Änderungen an den App-Dateien den Namen erhöhen, damit alte Dateien aus dem Cache verschwinden.
+`sw.js` liefert zuerst aus dem Netz und fällt auf den Cache zurück. Die Konstante `CACHE` bestimmt den Namen des Caches. Beim Aktivieren werden nur die eigenen alten Caches gelöscht (`PREFIX`), denn alle Apps der Spieletafel teilen sich auf derselben Adresse einen Cache-Speicher. Nach Änderungen an den App-Dateien den Namen erhöhen, damit alte Dateien aus dem Cache verschwinden.
 
 ## Tests
 

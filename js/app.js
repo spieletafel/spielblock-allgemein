@@ -136,6 +136,7 @@ function showScreen(name) {
   $('#screen-game').hidden = name !== 'game';
   $('#screen-end').hidden = name !== 'end';
   if (changed) {
+    window.scrollTo({ top: 0 });
     const heading = { setup: '#setup-title', game: '#game-title', end: '#end-title' }[name];
     $(heading).focus({ preventScroll: true });
   }
@@ -684,3 +685,9 @@ function init() {
 }
 
 init();
+
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register('sw.js').catch(() => {
+    // Ohne Service Worker funktioniert die App trotzdem, nur ohne Offline-Betrieb.
+  });
+}
